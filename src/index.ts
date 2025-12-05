@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -11,11 +12,8 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Create directory for saving reports
+// Directory paths
 const reportsDir = path.join(__dirname, "../reports");
-if (!existsSync(reportsDir)) {
-  mkdirSync(reportsDir, { recursive: true });
-}
 
 // Create MCP server
 const server = new McpServer({
@@ -507,6 +505,9 @@ server.tool(
 async function main() {
   try {
     // Create necessary directories
+    if (!existsSync(reportsDir)) {
+      mkdirSync(reportsDir, { recursive: true });
+    }
     const screenshotsDir = path.join(__dirname, "../screenshots");
     if (!existsSync(screenshotsDir)) {
       mkdirSync(screenshotsDir, { recursive: true });

@@ -1,8 +1,11 @@
 {
-  "name": "playwright-lighthouse-mcp",
+  "name": "@iflow-mcp/playwright-lighthouse-mcp",
   "version": "1.0.0",
   "type": "module",
   "main": "build/index.js",
+  "bin": {
+    "playwright-lighthouse-mcp": "build/index.js"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node build/index.js",
